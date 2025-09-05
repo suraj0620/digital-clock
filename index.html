@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Modern Digital Clock</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e0036, #0a0a3b);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .clock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff0066, #007bff);
+      padding: 20px 50px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      color: #fff;
+      font-size: 50px;
+      gap: 25px;
+    }
+
+    .clock div {
+      text-align: center;
+    }
+
+    .clock span {
+      display: block;
+      font-size: 16px;
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <div>
+      <div id="hours">00</div>
+      <span>Hours</span>
+    </div>
+    <div>:</div>
+    <div>
+      <div id="minutes">00</div>
+      <span>Mins</span>
+    </div>
+    <div>:</div>
+    <div>
+      <div id="seconds">00</div>
+      <span>Sec</span>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      let now = new Date();
+      let h = now.getHours().toString().padStart(2, '0');
+      let m = now.getMinutes().toString().padStart(2, '0');
+      let s = now.getSeconds().toString().padStart(2, '0');
+
+      document.getElementById('hours').textContent = h;
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
